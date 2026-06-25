@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Carta &mdash; Gran Ferretar&iacute;a Bras&eacute;r&iacute;a</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=Jost:wght@200;300;400&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --tinta:  #0E0D0B;
+      --carbon: #181714;
+      --piedra: #222018;
+      --surco:  rgba(255,255,255,0.06);
+      --surco2: rgba(255,255,255,0.11);
+      --brasa:  #B8601A;
+      --brasa2: #D4834A;
+      --marfil: #F2EDE4;
+      --arena:  #C9BFB0;
+      --ceniza: #6E6760;
+      --fd: 'EB Garamond', Georgia, serif;
+      --fb: 'Jost', system-ui, sans-serif;
+    }
+    html { scroll-behavior: smooth; }
+    body { background: var(--tinta); color: var(--marfil); font-family: var(--fb); font-weight: 300; font-size: 15px; line-height: 1.7; -webkit-font-smoothing: antialiased; }
+
+    /* NAV */
+    .nav {
+      position: sticky; top: 0; z-index: 200;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 2.5rem; height: 62px;
+      background: rgba(14,13,11,0.97);
+      border-bottom: 1px solid var(--surco2);
+      backdrop-filter: blur(10px);
+    }
+    .nav-logo { font-family: var(--fd); font-size: 1.2rem; font-weight: 500; color: var(--brasa2); text-decoration: none; letter-spacing: 0.1em; }
+    .nav-volver { font-size: 0.65rem; font-weight: 300; letter-spacing: 0.2em; text-transform: uppercase; color: var(--ceniza); text-decoration: none; transition: color 0.2s; }
+    .nav-volver:hover { color: var(--marfil); }
+
+    /* CABECERA CARTA */
+    .carta-cab {
+      background: var(--carbon);
+      border-bottom: 1px solid var(--surco);
+      padding: 5rem 2.5rem 4rem;
+      text-align: center;
+    }
+    .carta-origen { font-size: 0.62rem; font-weight: 300; letter-spacing: 0.38em; text-transform: uppercase; color: var(--brasa2); display: block; margin-bottom: 1.25rem; }
+    .carta-h1 { font-family: var(--fd); font-size: clamp(2.4rem, 6vw, 4.5rem); font-weight: 400; color: var(--marfil); line-height: 1.05; margin-bottom: 0.6rem; }
+    .carta-h1 i { font-style: italic; color: var(--brasa2); }
+    .carta-sub { font-family: var(--fd); font-style: italic; font-size: 0.95rem; color: var(--ceniza); }
+
+    /* TABS */
+    .tabs {
+      position: sticky; top: 62px; z-index: 100;
+      background: rgba(14,13,11,0.97);
+      border-bottom: 1px solid var(--surco2);
+      display: flex; overflow-x: auto; scrollbar-width: none;
+      justify-content: center;
+      backdrop-filter: blur(10px);
+    }
+    .tabs::-webkit-scrollbar { display: none; }
+    .tab {
+      flex-shrink: 0; background: none; border: none;
+      border-bottom: 2px solid transparent;
+      color: var(--ceniza); font-family: var(--fb);
+      font-size: 0.65rem; font-weight: 300;
+      letter-spacing: 0.22em; text-transform: uppercase;
+      padding: 1.15rem 1.5rem; cursor: pointer;
+      transition: color 0.2s, border-color 0.2s; white-space: nowrap;
+    }
+    .tab:hover { color: var(--arena); }
+    .tab.on { color: var(--brasa2); border-bottom-color: var(--brasa); }
+
+    /* SECCIONES */
+    .wrap { max-width: 880px; margin: 0 auto; padding: 0 2rem; }
+    .sec { display: none; padding: 5rem 0 6rem; }
+    .sec.on { display: block; }
+    .sec-cab { text-align: center; margin-bottom: 4rem; }
+    .sec-etiq { font-size: 0.6rem; font-weight: 300; letter-spacing: 0.38em; text-transform: uppercase; color: var(--brasa2); display: block; margin-bottom: 0.9rem; }
+    .sec-h { font-family: var(--fd); font-size: clamp(1.9rem, 5vw, 3rem); font-weight: 400; color: var(--marfil); }
+    .sec-regla { width: 32px; height: 1px; background: var(--brasa); opacity: 0.5; margin: 1.25rem auto 0; }
+
+    /* PLATOS */
+    .platos {}
+    .plato {
+      display: grid; grid-template-columns: 1fr auto;
+      align-items: start; gap: 2rem;
+      padding: 1.5rem 0.5rem;
+      border-bottom: 1px solid var(--surco);
+      cursor: pointer; transition: background 0.18s;
+    }
+    .plato:first-child { border-top: 1px solid var(--surco); }
+    .plato:hover { background: rgba(184,96,26,0.04); }
+    .plato-izq { display: flex; flex-direction: column; gap: 5px; }
+    .plato-nom { font-family: var(--fd); font-size: 1.15rem; font-weight: 400; color: var(--marfil); line-height: 1.25; }
+    .plato-des { font-family: var(--fd); font-style: italic; font-size: 0.88rem; color: var(--ceniza); line-height: 1.55; }
+    .plato-tags { display: flex; gap: 6px; margin-top: 6px; flex-wrap: wrap; }
+    .ptag { font-family: var(--fb); font-size: 0.56rem; font-weight: 300; padding: 2px 8px; letter-spacing: 0.1em; text-transform: uppercase; border: 1px solid; }
+    .ptag-veg  { border-color: rgba(90,160,50,0.35); color: #80bb50; }
+    .ptag-vegan { border-color: rgba(50,160,90,0.35); color: #50cc80; }
+    .ptag-dest { border-color: rgba(212,131,74,0.4); color: var(--brasa2); }
+    .plato-p { font-family: var(--fd); font-size: 1.15rem; font-weight: 400; color: var(--brasa2); white-space: nowrap; padding-top: 2px; }
+
+    /* MENÚS */
+    .menus { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 1px; background: var(--surco2); border: 1px solid var(--surco2); }
+    .menu {
+      background: var(--carbon); padding: 2.25rem 2rem;
+      display: flex; flex-direction: column; gap: 0.5rem;
+    }
+    .menu-etiq { font-family: var(--fb); font-size: 0.58rem; font-weight: 300; letter-spacing: 0.32em; text-transform: uppercase; color: var(--brasa2); }
+    .menu-nom { font-family: var(--fd); font-size: 1.55rem; font-weight: 400; color: var(--marfil); line-height: 1.15; }
+    .menu-p { font-family: var(--fd); font-size: 2.2rem; font-weight: 400; color: var(--brasa2); letter-spacing: -0.02em; margin: 0.2rem 0; }
+    .menu-des { font-family: var(--fd); font-style: italic; font-size: 0.82rem; color: var(--ceniza); }
+    .menu-lin { height: 1px; background: var(--surco); margin: 0.75rem 0; }
+    .menu-ul { list-style: none; display: flex; flex-direction: column; gap: 0.5rem; }
+    .menu-ul li { font-size: 0.8rem; color: rgba(242,237,228,0.5); padding-left: 1.1rem; position: relative; line-height: 1.45; }
+    .menu-ul li::before { content: '\2014'; position: absolute; left: 0; color: rgba(184,96,26,0.4); font-size: 0.75rem; }
+    .menu-pers { font-family: var(--fb); font-size: 0.65rem; font-weight: 300; color: var(--ceniza); margin-top: 0.75rem; letter-spacing: 0.08em; }
+
+    /* VINOS */
+    .vinos-nota { font-family: var(--fd); font-style: italic; font-size: 0.92rem; color: var(--ceniza); text-align: center; margin-bottom: 3.5rem; }
+    .vinos { display: flex; flex-direction: column; gap: 3.5rem; }
+    .vg-h { font-family: var(--fd); font-size: 1.4rem; font-weight: 400; color: var(--marfil); margin-bottom: 1.25rem; display: flex; align-items: center; gap: 1.25rem; }
+    .vg-h::after { content: ''; flex: 1; height: 1px; background: var(--surco2); }
+    .vt { width: 100%; border-collapse: collapse; }
+    .vt tr { border-bottom: 1px solid var(--surco); }
+    .vt tr:last-child { border-bottom: none; }
+    .vt td { padding: 0.95rem 0; vertical-align: middle; }
+    .vt-n { font-family: var(--fd); font-size: 1rem; font-weight: 400; color: var(--arena); }
+    .vt-p { text-align: right; white-space: nowrap; font-size: 0.78rem; color: var(--ceniza); }
+    .vt-v { color: var(--brasa2); font-weight: 300; margin-left: 4px; }
+
+    /* MODAL */
+    .modal-bg {
+      display: none; position: fixed; inset: 0;
+      background: rgba(5,5,4,0.9); z-index: 999;
+      align-items: center; justify-content: center;
+      padding: 1.5rem; backdrop-filter: blur(8px);
+    }
+    .modal-bg.on { display: flex; }
+    .modal {
+      background: var(--carbon); border: 1px solid var(--surco2);
+      max-width: 440px; width: 100%; position: relative;
+      animation: mIn 0.22s ease;
+    }
+    @keyframes mIn { from{transform:translateY(16px);opacity:0} to{transform:translateY(0);opacity:1} }
+    .modal-x { position: absolute; top: 1rem; right: 1.25rem; background: none; border: none; color: var(--ceniza); font-size: 0.9rem; cursor: pointer; transition: color 0.2s; font-family: var(--fb); font-weight: 300; letter-spacing: 0.1em; }
+    .modal-x:hover { color: var(--marfil); }
+    .modal-imgwrap img { width: 100%; height: 220px; object-fit: cover; display: block; }
+    .modal-body { padding: 2rem; }
+    .modal-tags { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 0.9rem; }
+    .modal-nom { font-family: var(--fd); font-size: 1.65rem; font-weight: 400; color: var(--marfil); line-height: 1.15; margin-bottom: 0.6rem; }
+    .modal-des { font-family: var(--fd); font-style: italic; font-size: 0.88rem; color: var(--ceniza); line-height: 1.65; margin-bottom: 1.25rem; }
+    .modal-precio { font-family: var(--fd); font-size: 1.9rem; font-weight: 400; color: var(--brasa2); }
+
+    /* PIE */
+    .pie { text-align: center; padding: 3.5rem 1.5rem 2.5rem; border-top: 1px solid var(--surco); margin-top: 1rem; }
+    .pie-logo { font-family: var(--fd); font-size: 1.5rem; font-weight: 400; color: var(--brasa2); letter-spacing: 0.12em; display: block; margin-bottom: 0.4rem; }
+    .pie-nom { font-family: var(--fd); font-size: 0.85rem; color: var(--ceniza); letter-spacing: 0.14em; margin-bottom: 1.5rem; }
+    .pie-legal { font-family: var(--fb); font-size: 0.68rem; font-weight: 300; color: rgba(110,103,96,0.5); }
+    .pie-leyenda { display: flex; gap: 1.5rem; justify-content: center; flex-wrap: wrap; margin-top: 1.25rem; }
+    .pie-leyenda span { font-family: var(--fb); font-size: 0.62rem; font-weight: 300; color: var(--ceniza); letter-spacing: 0.06em; }
+
+    @media (max-width: 600px) {
+      .menus { grid-template-columns: 1fr; }
+      .tabs { justify-content: flex-start; }
+      .tab { padding: 1rem 1.1rem; font-size: 0.62rem; }
+      .wrap { padding: 0 1.25rem; }
+      .nav { padding: 0 1.25rem; }
+      .carta-cab { padding: 4rem 1.5rem 3rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav class="nav">
+    <a href="index.html" class="nav-logo">GF</a>
+    <a href="index.html" class="nav-volver">&larr; Inicio</a>
+  </nav>
+
+  <div class="carta-cab">
+    <span class="carta-origen">Gran Ferretar&iacute;a Bras&eacute;r&iacute;a &middot; Logro&ntilde;o</span>
+    <h1 class="carta-h1">Nuestra <i>carta</i></h1>
+    <p class="carta-sub">Producto, brasa y tradici&oacute;n riojana</p>
+  </div>
+
+  <nav class="tabs" id="tabs">
+    <button class="tab on" data-s="entrantes">Entrantes</button>
+    <button class="tab" data-s="pescados">Pescados</button>
+    <button class="tab" data-s="carnes">Carnes</button>
+    <button class="tab" data-s="postres">Postres</button>
+    <button class="tab" data-s="menus">Men&uacute;s</button>
+    <button class="tab" data-s="vinos">Vinos</button>
+  </nav>
+
+  <main class="wrap">
+
+    <div class="sec on" id="s-entrantes">
+      <div class="sec-cab">
+        <span class="sec-etiq">Para empezar</span>
+        <h2 class="sec-h">Entrantes</h2>
+        <div class="sec-regla"></div>
+      </div>
+      <div class="platos" id="p-entrantes"></div>
+    </div>
+
+    <div class="sec" id="s-pescados">
+      <div class="sec-cab">
+        <span class="sec-etiq">Del mar a la brasa</span>
+        <h2 class="sec-h">Pescados</h2>
+        <div class="sec-regla"></div>
+      </div>
+      <div class="platos" id="p-pescados"></div>
+    </div>
+
+    <div class="sec" id="s-carnes">
+      <div class="sec-cab">
+        <span class="sec-etiq">La brasa en su m&aacute;xima expresi&oacute;n</span>
+        <h2 class="sec-h">Carnes</h2>
+        <div class="sec-regla"></div>
+      </div>
+      <div class="platos" id="p-carnes"></div>
+    </div>
+
+    <div class="sec" id="s-postres">
+      <div class="sec-cab">
+        <span class="sec-etiq">Elaboraci&oacute;n propia</span>
+        <h2 class="sec-h">Postres</h2>
+        <div class="sec-regla"></div>
+      </div>
+      <div class="platos" id="p-postres"></div>
+    </div>
+
+    <div class="sec" id="s-menus">
+      <div class="sec-cab">
+        <span class="sec-etiq">Experiencias completas</span>
+        <h2 class="sec-h">Men&uacute;s</h2>
+        <div class="sec-regla"></div>
+      </div>
+      <div class="menus" id="g-menus"></div>
+    </div>
+
+    <div class="sec" id="s-vinos">
+      <div class="sec-cab">
+        <span class="sec-etiq">Selecci&oacute;n de la casa</span>
+        <h2 class="sec-h">Vinos</h2>
+        <div class="sec-regla"></div>
+      </div>
+      <p class="vinos-nota" id="vinos-nota"></p>
+      <div class="vinos" id="g-vinos"></div>
+    </div>
+
+  </main>
+
+  <!-- MODAL -->
+  <div class="modal-bg" id="mbg" onclick="cM()">
+    <div class="modal" onclick="event.stopPropagation()">
+      <button class="modal-x" onclick="cM()">cerrar</button>
+      <div class="modal-imgwrap" id="miw"></div>
+      <div class="modal-body">
+        <div class="modal-tags" id="mta"></div>
+        <h3 class="modal-nom" id="mno"></h3>
+        <p class="modal-des" id="mde"></p>
+        <div class="modal-precio" id="mpr"></div>
+      </div>
+    </div>
+  </div>
+
+  <footer class="pie">
+    <span class="pie-logo">GF</span>
+    <p class="pie-nom">Gran Ferretar&iacute;a Bras&eacute;r&iacute;a</p>
+    <p class="pie-legal">Precios con IVA incluido &middot; Inf&oacute;rmenos de sus alergias</p>
+    <div class="pie-leyenda">
+      <span>Vegetariano: sin carne ni pescado</span>
+      <span>Vegano: sin productos animales</span>
+      <span>Recomendado por la casa</span>
+    </div>
+  </footer>
+
+  <script>
+    let C = null;
+
+    async function init() {
+      try {
+        C = await (await fetch('carta.json')).json();
+        render();
+        tabs();
+        hash();
+      } catch(e) { console.error(e); }
+    }
+
+    function render() {
+      C.secciones.forEach(s => {
+        const el = document.getElementById('p-' + s.id);
+        if (el) el.innerHTML = s.platos.map(rowPlato).join('');
+      });
+      const gm = document.getElementById('g-menus');
+      if (gm) gm.innerHTML = C.menus.map(rowMenu).join('');
+      const gv = document.getElementById('g-vinos');
+      const vn = document.getElementById('vinos-nota');
+      if (gv) {
+        if (vn && C.vinos.nota) vn.textContent = C.vinos.nota;
+        gv.innerHTML = C.vinos.grupos.map(rowGrupoVino).join('');
+      }
+    }
+
+    function rowPlato(p) {
+      const tags = [];
+      if (p.destacado) tags.push('<span class="ptag ptag-dest">Recomendado</span>');
+      if (p.tags.includes('vegetariano')) tags.push('<span class="ptag ptag-veg">Vegetariano</span>');
+      if (p.tags.includes('vegano')) tags.push('<span class="ptag ptag-vegan">Vegano</span>');
+      const d = JSON.stringify(p).replace(/'/g,"&#39;");
+      return `<div class="plato" onclick='aM(${d})' role="button" tabindex="0" onkeydown="if(event.key==='Enter')this.click()">
+        <div class="plato-izq">
+          <span class="plato-nom">${x(p.nombre)}</span>
+          ${p.descripcion?`<span class="plato-des">${x(p.descripcion)}</span>`:''}
+          ${tags.length?`<div class="plato-tags">${tags.join('')}</div>`:''}
+        </div>
+        <span class="plato-p">${f(p.precio)}</span>
+      </div>`;
+    }
+
+    function rowMenu(m) {
+      return `<div class="menu">
+        <span class="menu-etiq">Men&uacute;</span>
+        <h3 class="menu-nom">${x(m.nombre)}</h3>
+        <div class="menu-p">${f(m.precio)}</div>
+        <p class="menu-des">${x(m.descripcion)}</p>
+        <div class="menu-lin"></div>
+        <ul class="menu-ul">${m.items.map(i=>`<li>${x(i)}</li>`).join('')}</ul>
+        ${m.personas>1?`<p class="menu-pers">Para ${m.personas} personas</p>`:''}
+      </div>`;
+    }
+
+    function rowGrupoVino(g) {
+      return `<div>
+        <h3 class="vg-h">${x(g.nombre)}</h3>
+        <table class="vt"><tbody>
+          ${g.vinos.map(v=>`<tr>
+            <td class="vt-n">${x(v.nombre)}</td>
+            <td class="vt-p">Botella&nbsp;<span class="vt-v">${f(v.botella)}</span>&ensp;&middot;&ensp;Copa&nbsp;<span class="vt-v">${f(v.copa)}</span></td>
+          </tr>`).join('')}
+        </tbody></table>
+      </div>`;
+    }
+
+    function aM(p) {
+      const iw = document.getElementById('miw');
+      iw.innerHTML = p.imagen ? `<img src="img/platos/${x(p.imagen)}" alt="${x(p.nombre)}">` : '';
+      const tags = [];
+      if (p.destacado) tags.push('<span class="ptag ptag-dest">Recomendado</span>');
+      if (p.tags.includes('vegetariano')) tags.push('<span class="ptag ptag-veg">Vegetariano</span>');
+      if (p.tags.includes('vegano')) tags.push('<span class="ptag ptag-vegan">Vegano</span>');
+      document.getElementById('mta').innerHTML = tags.join('');
+      document.getElementById('mno').textContent = p.nombre;
+      const d = document.getElementById('mde');
+      d.textContent = p.descripcion || '';
+      d.style.display = p.descripcion ? 'block' : 'none';
+      document.getElementById('mpr').textContent = f(p.precio);
+      document.getElementById('mbg').classList.add('on');
+      document.body.style.overflow = 'hidden';
+    }
+    function cM() {
+      document.getElementById('mbg').classList.remove('on');
+      document.body.style.overflow = '';
+    }
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') cM(); });
+
+    function tabs() {
+      document.querySelectorAll('.tab').forEach(b => {
+        b.addEventListener('click', () => ir(b.dataset.s));
+      });
+    }
+    function ir(id) {
+      document.querySelectorAll('.sec').forEach(s => s.classList.remove('on'));
+      document.querySelectorAll('.tab').forEach(b => b.classList.remove('on'));
+      document.getElementById('s-' + id)?.classList.add('on');
+      document.querySelector(`.tab[data-s="${id}"]`)?.classList.add('on');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+    function hash() {
+      const h = location.hash.replace('#','');
+      const ok = ['entrantes','pescados','carnes','postres','menus','vinos'];
+      if (ok.includes(h)) ir(h);
+    }
+
+    function f(n) { return Number(n).toLocaleString('es-ES',{minimumFractionDigits:2,maximumFractionDigits:2})+'\u00a0\u20ac'; }
+    function x(s) { return typeof s==='string' ? s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;') : ''; }
+
+    document.addEventListener('DOMContentLoaded', init);
+  </script>
+</body>
+</html>

@@ -1,0 +1,139 @@
+{
+  "restaurante": {
+    "nombre": "Gran Ferretería Brasería",
+    "slogan": "Fuego, producto y tradición",
+    "telefono": "",
+    "direccion": "Logroño, La Rioja",
+    "instagram": "",
+    "horario": ""
+  },
+  "secciones": [
+    {
+      "id": "entrantes",
+      "nombre": "Entrantes",
+      "subtitulo": "Para abrir boca",
+      "platos": [
+        { "id": "e1", "nombre": "Risotto de hongos y espinacas", "precio": 11.00, "descripcion": "", "imagen": "", "tags": ["vegetariano"], "destacado": false },
+        { "id": "e2", "nombre": "Tequeños", "precio": 12.00, "descripcion": "6 unidades", "imagen": "", "tags": [], "destacado": false },
+        { "id": "e3", "nombre": "Gambón al estilo chef", "precio": 12.50, "descripcion": "", "imagen": "", "tags": [], "destacado": true },
+        { "id": "e4", "nombre": "Mix croquetas", "precio": 14.50, "descripcion": "12 unidades", "imagen": "", "tags": [], "destacado": false },
+        { "id": "e5", "nombre": "Tabla de quesos", "precio": 17.50, "descripcion": "", "imagen": "", "tags": ["vegetariano"], "destacado": false },
+        { "id": "e6", "nombre": "Tabla de cecina y Parmesano", "precio": 17.50, "descripcion": "", "imagen": "", "tags": [], "destacado": false },
+        { "id": "e7", "nombre": "Tabla de jamón ibérico 50%", "precio": 22.00, "descripcion": "", "imagen": "", "tags": [], "destacado": false },
+        { "id": "e8", "nombre": "Ensalada vegana", "precio": 15.50, "descripcion": "Lechugas, remolacha confitada, queso feta, arroz negro salvaje, cebolla roja, tomates cherry, almendras tostadas", "imagen": "", "tags": ["vegano"], "destacado": false },
+        { "id": "e9", "nombre": "Ensalada de gulas y gambas", "precio": 13.00, "descripcion": "", "imagen": "", "tags": [], "destacado": false },
+        { "id": "e10", "nombre": "Ensalada de la casa", "precio": 10.00, "descripcion": "Tomate, cebolla, espárragos, maíz, remolacha, zanahoria, huevo, nuez", "imagen": "", "tags": ["vegetariano"], "destacado": false },
+        { "id": "e11", "nombre": "Espárragos sobre mayonesa de setas", "precio": 14.00, "descripcion": "", "imagen": "", "tags": ["vegetariano"], "destacado": false },
+        { "id": "e12", "nombre": "Berenjena con feta", "precio": 15.00, "descripcion": "", "imagen": "", "tags": ["vegetariano"], "destacado": false }
+      ]
+    },
+    {
+      "id": "pescados",
+      "nombre": "Pescados",
+      "subtitulo": "Del mar a la brasa",
+      "platos": [
+        { "id": "p1", "nombre": "Rodaballo al horno", "precio": 22.00, "descripcion": "Con patatas y ensalada", "imagen": "", "tags": [], "destacado": true },
+        { "id": "p2", "nombre": "Pulpo a la parrilla", "precio": 22.50, "descripcion": "Con puré trufado y mayonesa de ajo negro", "imagen": "", "tags": [], "destacado": true },
+        { "id": "p3", "nombre": "Bacalao con mayonesa de hongos", "precio": 18.00, "descripcion": "Con ensalada", "imagen": "", "tags": [], "destacado": false },
+        { "id": "p4", "nombre": "Sepia a la parrilla", "precio": 18.00, "descripcion": "Con ensalada", "imagen": "", "tags": [], "destacado": false },
+        { "id": "p5", "nombre": "Bacalao en tempura", "precio": 17.00, "descripcion": "Con patatas", "imagen": "", "tags": [], "destacado": false }
+      ]
+    },
+    {
+      "id": "carnes",
+      "nombre": "Carnes",
+      "subtitulo": "La brasa en su máxima expresión",
+      "platos": [
+        { "id": "c1", "nombre": "Chuletón de vaca", "precio": 61.00, "descripcion": "1.000 g — con patatas y ensalada", "imagen": "", "tags": [], "destacado": true },
+        { "id": "c2", "nombre": "Chorizo a la sidra", "precio": 12.00, "descripcion": "", "imagen": "", "tags": [], "destacado": false },
+        { "id": "c3", "nombre": "Hamburguesa de la casa", "precio": 14.00, "descripcion": "Con ketchup, tomate y queso", "imagen": "", "tags": [], "destacado": false },
+        { "id": "c4", "nombre": "Pechuga rebozada", "precio": 12.00, "descripcion": "", "imagen": "", "tags": [], "destacado": false }
+      ]
+    },
+    {
+      "id": "postres",
+      "nombre": "Postres",
+      "subtitulo": "Elaboración propia",
+      "platos": [
+        { "id": "po1", "nombre": "Tarta de queso", "precio": 6.00, "descripcion": "", "imagen": "", "tags": ["vegetariano"], "destacado": true },
+        { "id": "po2", "nombre": "Coulant de chocolate con helado", "precio": 5.50, "descripcion": "", "imagen": "", "tags": ["vegetariano"], "destacado": false },
+        { "id": "po3", "nombre": "Tiramisú", "precio": 7.00, "descripcion": "", "imagen": "", "tags": ["vegetariano"], "destacado": false },
+        { "id": "po4", "nombre": "Arroz con leche", "precio": 4.90, "descripcion": "", "imagen": "", "tags": ["vegetariano"], "destacado": false },
+        { "id": "po5", "nombre": "Flan de huevo", "precio": 4.50, "descripcion": "", "imagen": "", "tags": ["vegetariano"], "destacado": false },
+        { "id": "po6", "nombre": "Almendrado", "precio": 2.90, "descripcion": "", "imagen": "", "tags": ["vegano"], "destacado": false },
+        { "id": "po7", "nombre": "3 bolas de helado con nata", "precio": 6.00, "descripcion": "", "imagen": "", "tags": ["vegetariano"], "destacado": false }
+      ]
+    }
+  ],
+  "menus": [
+    {
+      "id": "m1",
+      "nombre": "Menú Chuletón",
+      "precio": 61.00,
+      "personas": 1,
+      "descripcion": "La estrella de la brasa",
+      "imagen": "",
+      "items": ["Chuletón de vaca (1.000 g)", "Ensalada (lechuga, tomate, cebolla)", "Patatas", "Pimientos"]
+    },
+    {
+      "id": "m2",
+      "nombre": "Menú Sidrería",
+      "precio": 85.00,
+      "personas": 2,
+      "descripcion": "Para compartir en buena compañía",
+      "imagen": "",
+      "items": ["Chuletón de vaca (1.000 g)", "Bacalao al pil pil", "Chorizo a la sidra", "Tabla de queso y mermelada", "Rascacielo (lechuga, tomate, cebolla)"]
+    },
+    {
+      "id": "m3",
+      "nombre": "Menú Infantil",
+      "precio": 15.00,
+      "personas": 1,
+      "descripcion": "Para los más pequeños",
+      "imagen": "",
+      "items": ["Espaguetis o macarrones", "Pechuga rebozada o Hamburguesa con ketchup, tomate y queso", "Postre y refresco"]
+    }
+  ],
+  "vinos": {
+    "nota": "Selección de vinos de La Rioja y Aragón",
+    "grupos": [
+      {
+        "nombre": "Tintos",
+        "vinos": [
+          { "nombre": "Paco García", "botella": 12.50, "copa": 1.40 },
+          { "nombre": "Valcuerna", "botella": 11.50, "copa": 1.20 },
+          { "nombre": "Luis Cañas", "botella": 13.00, "copa": 1.40 },
+          { "nombre": "Peña la Rosa", "botella": 11.50, "copa": 1.20 }
+        ]
+      },
+      {
+        "nombre": "Crianzas",
+        "vinos": [
+          { "nombre": "Jesús Madrazo Selección", "botella": 45.00, "copa": 2.70 },
+          { "nombre": "THM · Bodegas Tihom", "botella": 20.50, "copa": 2.70 },
+          { "nombre": "Artuke Pies Negros", "botella": 21.00, "copa": 2.00 },
+          { "nombre": "Amezola de la Mora", "botella": 18.00, "copa": 2.00 },
+          { "nombre": "Tobelos", "botella": 19.00, "copa": 2.50 },
+          { "nombre": "Gómez Cruzado", "botella": 19.00, "copa": 2.50 },
+          { "nombre": "Valcuerna", "botella": 16.00, "copa": 2.80 }
+        ]
+      },
+      {
+        "nombre": "Rosados",
+        "vinos": [
+          { "nombre": "THM · Bodegas Tihom", "botella": 18.00, "copa": 1.90 },
+          { "nombre": "Valcuerna", "botella": 16.00, "copa": 1.20 }
+        ]
+      },
+      {
+        "nombre": "Blancos",
+        "vinos": [
+          { "nombre": "THM · Bodegas Tihom", "botella": 20.00, "copa": 2.50 },
+          { "nombre": "Nivarius", "botella": 17.00, "copa": 1.60 },
+          { "nombre": "Señorío la Estrella", "botella": 11.50, "copa": 1.20 },
+          { "nombre": "Valcuerna", "botella": 11.50, "copa": 1.20 }
+        ]
+      }
+    ]
+  }
+}

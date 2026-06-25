@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Peregrino — Gran Ferretería Brasería</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=Jost:wght@200;300;400&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --tinta:  #0E0D0B;
+      --carbon: #181714;
+      --piedra: #222018;
+      --surco:  rgba(255,255,255,0.06);
+      --surco2: rgba(255,255,255,0.11);
+      --brasa:  #B8601A;
+      --brasa2: #D4834A;
+      --marfil: #F2EDE4;
+      --arena:  #C9BFB0;
+      --ceniza: #6E6760;
+      --fd: 'EB Garamond', Georgia, serif;
+      --fb: 'Jost', system-ui, sans-serif;
+    }
+    html { scroll-behavior: smooth; }
+    body { background: var(--tinta); color: var(--marfil); font-family: var(--fb); font-weight: 300; font-size: 15px; line-height: 1.7; -webkit-font-smoothing: antialiased; }
+    .nav { position: sticky; top: 0; z-index: 200; display: flex; align-items: center; justify-content: space-between; padding: 0 2.5rem; height: 62px; background: rgba(14,13,11,0.97); border-bottom: 1px solid var(--surco2); backdrop-filter: blur(10px); }
+    .nav-logo { font-family: var(--fd); font-size: 1.2rem; font-weight: 500; color: var(--brasa2); text-decoration: none; letter-spacing: 0.1em; }
+    .nav-carta { font-size: 0.65rem; font-weight: 300; letter-spacing: 0.2em; text-transform: uppercase; color: var(--ceniza); text-decoration: none; transition: color 0.2s; }
+    .nav-carta:hover { color: var(--marfil); }
+    .hero { min-height: 100svh; display: flex; flex-direction: column; align-items: center; justify-content: center; position: relative; overflow: hidden; background: var(--carbon); padding: 3rem 2rem; text-align: center; }
+    .hero-foto { position: absolute; inset: 0; background: var(--carbon); }
+    .hero-foto::after { content: ''; position: absolute; inset: 0; background: linear-gradient(to bottom, rgba(14,13,11,0.55) 0%, rgba(14,13,11,0.8) 100%); }
+    .hero-inner { position: relative; z-index: 1; max-width: 660px; }
+    .hero-concha { font-size: 3rem; margin-bottom: 1.5rem; display: block; }
+    .hero-eyebrow { font-size: 0.62rem; font-weight: 300; letter-spacing: 0.38em; text-transform: uppercase; color: var(--brasa2); display: block; margin-bottom: 1.25rem; }
+    .hero-h1 { font-family: var(--fd); font-size: clamp(2.4rem, 7vw, 5rem); font-weight: 400; color: var(--marfil); line-height: 1.05; margin-bottom: 0.5em; }
+    .hero-h1 i { font-style: italic; color: var(--brasa2); }
+    .hero-rule { width: 40px; height: 1px; background: var(--brasa); opacity: 0.6; margin: 1.75rem auto; }
+    .hero-sub { font-family: var(--fd); font-style: italic; font-size: 1.1rem; color: var(--arena); line-height: 1.75; max-width: 520px; margin: 0 auto 2.5rem; }
+    .hero-cta { display: inline-block; padding: 0.9rem 2.4rem; background: var(--brasa); color: var(--marfil); text-decoration: none; font-size: 0.7rem; font-weight: 400; letter-spacing: 0.22em; text-transform: uppercase; transition: background 0.25s; }
+    .hero-cta:hover { background: var(--brasa2); }
+    .hero-scroll { position: absolute; bottom: 2rem; left: 50%; transform: translateX(-50%); display: flex; flex-direction: column; align-items: center; gap: 8px; z-index: 1; }
+    .scroll-line { width: 1px; height: 44px; background: linear-gradient(to bottom, var(--ceniza), transparent); animation: p 2.2s ease-in-out infinite; }
+    @keyframes p { 0%,100%{opacity:0.25} 50%{opacity:0.8} }
+    .hero-scroll span { font-size: 0.58rem; letter-spacing: 0.3em; text-transform: uppercase; color: var(--ceniza); }
+    section { padding: 6rem 2rem; }
+    .wrap { max-width: 900px; margin: 0 auto; }
+    .eyebrow { font-size: 0.6rem; font-weight: 300; letter-spacing: 0.38em; text-transform: uppercase; color: var(--brasa2); display: block; margin-bottom: 1rem; }
+    .titulo { font-family: var(--fd); font-size: clamp(1.9rem, 4.5vw, 3rem); font-weight: 400; color: var(--marfil); line-height: 1.1; margin-bottom: 1rem; }
+    .titulo i { font-style: italic; color: var(--brasa2); }
+    .regla { width: 32px; height: 1px; background: var(--brasa); opacity: 0.5; margin-bottom: 2.5rem; }
+    .texto { font-size: 0.9rem; color: var(--ceniza); line-height: 1.9; max-width: 580px; }
+    .texto + .texto { margin-top: 1.25rem; }
+    .bienvenida { background: var(--carbon); border-top: 1px solid var(--surco); border-bottom: 1px solid var(--surco); }
+    .bienvenida-inner { display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: center; }
+    .bienvenida-foto { aspect-ratio: 4/5; background: var(--piedra); border: 1px solid var(--surco2); display: flex; align-items: center; justify-content: center; overflow: hidden; }
+    .bienvenida-foto span { font-size: 0.6rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--ceniza); }
+    .descuento { background: var(--tinta); }
+    .descuento-inner { display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: start; }
+    .sellos-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1px; background: var(--surco2); }
+    .sello-foto { aspect-ratio: 1; background: var(--piedra); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.5rem; overflow: hidden; }
+    .sello-foto span { font-size: 0.58rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--ceniza); text-align: center; padding: 0 0.5rem; }
+    .descuento-badge { background: var(--piedra); border: 1px solid var(--surco2); padding: 2rem; margin-top: 2rem; text-align: center; }
+    .descuento-badge-num { font-family: var(--fd); font-size: 4rem; font-weight: 400; color: var(--brasa2); line-height: 1; display: block; }
+    .descuento-badge-txt { font-size: 0.68rem; font-weight: 300; letter-spacing: 0.25em; text-transform: uppercase; color: var(--ceniza); display: block; margin-top: 0.5rem; }
+    .descuento-nota { font-family: var(--fd); font-style: italic; font-size: 0.85rem; color: var(--ceniza); margin-top: 1.25rem; line-height: 1.65; }
+    .alojamientos { background: var(--carbon); border-top: 1px solid var(--surco); }
+    .aloj-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 1px; background: var(--surco2); margin-top: 3rem; }
+    .aloj-card { background: var(--carbon); padding: 2rem 1.75rem; display: flex; flex-direction: column; gap: 0.6rem; transition: background 0.2s; }
+    .aloj-card:hover { background: var(--piedra); }
+    .aloj-tipo { font-size: 0.58rem; font-weight: 300; letter-spacing: 0.3em; text-transform: uppercase; color: var(--brasa2); }
+    .aloj-nombre { font-family: var(--fd); font-size: 1.25rem; font-weight: 400; color: var(--marfil); line-height: 1.2; }
+    .aloj-desc { font-family: var(--fd); font-style: italic; font-size: 0.85rem; color: var(--ceniza); line-height: 1.6; }
+    .aloj-dato { font-size: 0.78rem; color: var(--arena); margin-top: 0.25rem; }
+    .despedida { background: var(--piedra); border-top: 1px solid var(--surco); text-align: center; padding: 7rem 2rem; }
+    .despedida-cita { font-family: var(--fd); font-style: italic; font-size: clamp(1.4rem, 3.5vw, 2.2rem); color: var(--arena); line-height: 1.5; max-width: 600px; margin: 0 auto 1.5rem; }
+    .despedida-firma { font-size: 0.68rem; font-weight: 300; letter-spacing: 0.25em; text-transform: uppercase; color: var(--ceniza); margin-bottom: 3rem; }
+    .btn-fuego { display: inline-block; padding: 0.9rem 2.4rem; background: var(--brasa); color: var(--marfil); text-decoration: none; font-size: 0.7rem; font-weight: 400; letter-spacing: 0.22em; text-transform: uppercase; transition: background 0.25s; }
+    .btn-fuego:hover { background: var(--brasa2); }
+    .pie { text-align: center; padding: 3.5rem 1.5rem 2.5rem; border-top: 1px solid var(--surco); }
+    .pie-logo { font-family: var(--fd); font-size: 1.4rem; font-weight: 400; color: var(--brasa2); letter-spacing: 0.12em; display: block; margin-bottom: 0.4rem; }
+    .pie-nom { font-family: var(--fd); font-size: 0.85rem; color: var(--ceniza); letter-spacing: 0.12em; margin-bottom: 0.75rem; }
+    .pie-legal { font-size: 0.68rem; color: rgba(110,103,96,0.5); }
+    @media (max-width: 768px) {
+      .nav { padding: 0 1.25rem; }
+      section { padding: 4rem 1.5rem; }
+      .bienvenida-inner { grid-template-columns: 1fr; gap: 2.5rem; }
+      .descuento-inner { grid-template-columns: 1fr; gap: 2.5rem; }
+      .aloj-grid { grid-template-columns: 1fr; }
+      .despedida { padding: 5rem 1.5rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav class="nav">
+    <a href="index.html" class="nav-logo">GF</a>
+    <a href="carta.html" class="nav-carta">Ver la carta</a>
+  </nav>
+
+  <header class="hero">
+    <div class="hero-foto"></div>
+    <div class="hero-inner">
+      <span class="hero-concha">🐚</span>
+      <span class="hero-eyebrow">Camino de Santiago · Santo Domingo de la Calzada</span>
+      <h1 class="hero-h1">Bienvenido,<br><i>peregrino</i></h1>
+      <div class="hero-rule"></div>
+      <p class="hero-sub">Llevas kilómetros a las espaldas y aún te quedan por delante. Para eso estamos nosotros: para darte una buena razón para sentarte y reponer fuerzas.</p>
+      <a href="#descuento" class="hero-cta">Ver el descuento</a>
+    </div>
+    <div class="hero-scroll">
+      <div class="scroll-line"></div>
+      <span>Sigue</span>
+    </div>
+  </header>
+
+  <section class="bienvenida" id="restaurante">
+    <div class="wrap">
+      <div class="bienvenida-inner">
+        <div class="bienvenida-foto">
+          <span>Foto del local</span>
+        </div>
+        <div>
+          <span class="eyebrow">El restaurante</span>
+          <h2 class="titulo">Un alto en<br><i>el camino</i></h2>
+          <div class="regla"></div>
+          <p class="texto">Gran Ferretería Brasería está en el corazón de Santo Domingo de la Calzada, a pocos pasos de la catedral. Un sitio donde la brasa manda y el producto riojano habla por sí solo.</p>
+          <p class="texto">Sabemos lo que es llegar con las piernas cansadas y el estómago vacío. Aquí encontrarás una mesa, un buen plato y una copa de vino de La Rioja que te hará olvidar los últimos kilómetros.</p>
+          <p class="texto">Sin prisas. Te lo mereces.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="descuento" id="descuento">
+    <div class="wrap">
+      <div class="descuento-inner">
+        <div>
+          <span class="eyebrow">Descuento peregrino</span>
+          <h2 class="titulo">Tu sello,<br><i>tu descuento</i></h2>
+          <div class="regla"></div>
+          <p class="texto">Si llevas la credencial del Camino con el sello correspondiente, te aplicamos un 10% de descuento en tu comanda. Solo tienes que enseñárnosla al pedir.</p>
+          <p class="texto">Los sellos válidos son los oficiales de las etapas del Camino Francés. Abajo puedes ver cuáles aceptamos.</p>
+          <div class="descuento-badge">
+            <span class="descuento-badge-num">10%</span>
+            <span class="descuento-badge-txt">de descuento en tu comanda</span>
+          </div>
+          <p class="descuento-nota">Válido presentando la credencial con sello oficial. No acumulable con otras ofertas. Un descuento por mesa.</p>
+        </div>
+        <div>
+          <span class="eyebrow">Sellos válidos</span>
+          <div class="sellos-grid">
+            <div class="sello-foto"><span>Foto sello 1</span></div>
+            <div class="sello-foto"><span>Foto sello 2</span></div>
+            <div class="sello-foto"><span>Foto sello 3</span></div>
+            <div class="sello-foto"><span>Foto sello 4</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="alojamientos" id="alojamientos">
+    <div class="wrap">
+      <span class="eyebrow">Dónde dormir</span>
+      <h2 class="titulo">Alojamientos en<br><i>Santo Domingo</i></h2>
+      <div class="regla"></div>
+      <p class="texto">Si aún no tienes donde quedarte esta noche, aquí van algunas opciones de confianza en Santo Domingo de la Calzada.</p>
+      <div class="aloj-grid">
+        <div class="aloj-card">
+          <span class="aloj-tipo">Albergue de peregrinos</span>
+          <h3 class="aloj-nombre">Albergue del Cisterciense</h3>
+          <p class="aloj-desc">Gestionado por las monjas cistercienses. Ambiente tranquilo, céntrico y muy bien valorado por los peregrinos.</p>
+          <span class="aloj-dato">Calle Mayor · Santo Domingo de la Calzada</span>
+        </div>
+        <div class="aloj-card">
+          <span class="aloj-tipo">Parador Nacional</span>
+          <h3 class="aloj-nombre">Parador de Santo Domingo</h3>
+          <p class="aloj-desc">Instalado en el antiguo hospital de peregrinos del siglo XII. Si te lo puedes permitir, es una experiencia única.</p>
+          <span class="aloj-dato">Plaza del Santo 3 · Santo Domingo de la Calzada</span>
+        </div>
+        <div class="aloj-card">
+          <span class="aloj-tipo">Albergue</span>
+          <h3 class="aloj-nombre">Albergue Casa del Santo</h3>
+          <p class="aloj-desc">Bien situado, limpio y con buen ambiente entre peregrinos. Una opción sólida para descansar antes de la siguiente etapa.</p>
+          <span class="aloj-dato">Calle Mayor · Santo Domingo de la Calzada</span>
+        </div>
+        <div class="aloj-card">
+          <span class="aloj-tipo">Hotel</span>
+          <h3 class="aloj-nombre">Hotel El Corregidor</h3>
+          <p class="aloj-desc">Hotel con encanto en pleno centro histórico. Buena relación calidad-precio para quien quiere algo más de comodidad.</p>
+          <span class="aloj-dato">Calle Mayor · Santo Domingo de la Calzada</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="despedida">
+    <p class="despedida-cita">"Ultreya et Suseya — más allá y más arriba. Que el Camino te lleve bien."</p>
+    <p class="despedida-firma">Gran Ferretería Brasería · Santo Domingo de la Calzada</p>
+    <a href="carta.html" class="btn-fuego">Ver la carta completa</a>
+  </section>
+
+  <footer class="pie">
+    <span class="pie-logo">GF</span>
+    <p class="pie-nom">Gran Ferretería Brasería</p>
+    <p class="pie-legal">Precios con IVA incluido · Infórmenos de sus alergias</p>
+  </footer>
+
+</body>
+</html>
